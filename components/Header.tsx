@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Sun, Moon, Menu, X, Target, Trophy } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { motion } from 'framer-motion'
@@ -14,7 +14,7 @@ export default function Header({ onMenuToggle, isMenuOpen }: HeaderProps) {
   const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
 
-  React.useEffect(() => {
+  useEffect(() => {
     setMounted(true)
   }, [])
 

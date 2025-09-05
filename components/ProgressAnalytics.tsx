@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { Challenge, DailyProgress, ChallengeStats } from '@/lib/types'
-import { Bar, Line } from 'react-chartjs-2'
+import { Bar, Line, Chart } from 'react-chartjs-2'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -102,7 +102,7 @@ export default function ProgressAnalytics({
     ]
   }
 
-  const weeklyChartData = {
+  const weeklyCompletionData = {
     labels: ['Week 1', 'Week 2', 'Week 3'],
     datasets: [
       {
@@ -112,17 +112,25 @@ export default function ProgressAnalytics({
         borderColor: 'rgba(168, 85, 247, 1)',
         borderWidth: 1,
         borderRadius: 4
-      },
+      }
+    ]
+  }
+
+  const weeklyRatingData = {
+    labels: ['Week 1', 'Week 2', 'Week 3'],
+    datasets: [
       {
         label: 'Average Rating',
         data: weeklyData.map(w => w.averageRating),
-        type: 'line' as const,
         borderColor: 'rgba(245, 158, 11, 1)',
         backgroundColor: 'rgba(245, 158, 11, 0.1)',
         borderWidth: 2,
-        fill: false,
+        fill: true,
         tension: 0.4,
-        yAxisID: 'y1'
+        pointBackgroundColor: 'rgba(245, 158, 11, 1)',
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2,
+        pointRadius: 4
       }
     ]
   }
@@ -182,7 +190,7 @@ export default function ProgressAnalytics({
     }
   }
 
-  const weeklyChartOptions = {
+  const weeklyCompletionOptions = {
     ...chartOptions,
     scales: {
       y: {
@@ -191,12 +199,15 @@ export default function ProgressAnalytics({
         ticks: {
           stepSize: 1
         }
-      },
-      y1: {
-        type: 'linear' as const,
-        display: true,
-        position: 'right' as const,
-        min: 0,
+      }
+    }
+  }
+
+  const weeklyRatingOptions = {
+    ...chartOptions,
+    scales: {
+      y: {
+        beginAtZero: true,
         max: 5,
         ticks: {
           stepSize: 1
@@ -312,18 +323,33 @@ export default function ProgressAnalytics({
           </div>
         </motion.div>
 
-        {/* Weekly Performance */}
+        {/* Weekly Completion */}
         <motion.div 
-          className="card lg:col-span-2"
+          className="card"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.6 }}
         >
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-            Weekly Performance Overview
+            Weekly Completion
           </h3>
           <div className="h-64">
-            <Bar data={weeklyChartData} options={weeklyChartOptions} />
+            <Bar data={weeklyCompletionData} options={weeklyCompletionOptions} />
+          </div>
+        </motion.div>
+
+        {/* Weekly Rating */}
+        <motion.div 
+          className="card"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.7 }}
+        >
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+            Weekly Average Rating
+          </h3>
+          <div className="h-64">
+            <Line data={weeklyRatingData} options={weeklyRatingOptions} />
           </div>
         </motion.div>
       </div>

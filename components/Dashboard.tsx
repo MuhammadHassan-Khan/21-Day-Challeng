@@ -67,7 +67,9 @@ export default function Dashboard({
     if (completed) {
       toast.success(`Day ${day} completed! 🎉`)
     } else {
-      toast.info(`Day ${day} marked as incomplete`)
+      toast(`Day ${day} marked as incomplete`, {
+        icon: 'ℹ️',
+      })
     }
   }
 
